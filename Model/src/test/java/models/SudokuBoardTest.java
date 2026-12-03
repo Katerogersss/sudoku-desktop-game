@@ -197,6 +197,43 @@ public class SudokuBoardTest {
     //     }
     // }
 
+
+    @Test
+    void testBoardNotFilled() {
+        SudokuBoard board = new SudokuBoard(new BacktrackingSudokuSolver());
+        assertFalse(board.checkEndGame());
+    }
+    @Test
+    void testBoardHalfFilled() {
+        SudokuBoard board = new SudokuBoard(new BacktrackingSudokuSolver());
+        board.setField(0, 0, 1);
+        assertFalse(board.checkEndGame());
+    }
+    @Test
+    void testBoardCorrectlyFilled() {
+        SudokuBoard board = new SudokuBoard(new BacktrackingSudokuSolver());
+        int [][] solution = provideInitiallyCorrectBoards()[0];
+        
+        for (int row = 0; row < 9; row++) {
+            for (int col = 0; col < 9; col++) {
+                board.setField(col, row, solution[row][col]);
+            }
+        }
+        assertTrue(board.checkEndGame());
+    }
+        @Test
+    void testBoardInvalidFilled() {
+        SudokuBoard board = new SudokuBoard(new BacktrackingSudokuSolver());
+        int [][] solution = provideInitiallyWrongBoards()[0];
+        
+        for (int row = 0; row < 9; row++) {
+            for (int col = 0; col < 9; col++) {
+                board.setField(col, row, solution[row][col]);
+            }
+        }
+        assertFalse(board.checkEndGame());
+    }
+
     @Test
     void testToString() throws InvalidSudokuException {
         SudokuBoard sudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver());
